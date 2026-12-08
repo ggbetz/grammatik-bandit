@@ -1,0 +1,137 @@
+# Grammatik-Bandit – Thema „Kater Mau“
+#
+# Aufbau einer Themendatei
+#   name     Anzeigename des Themas
+#   skin     Farben und Schriften des Automaten (Farbpaar [hell, dunkel] oder ein Wert)
+#   start    Aufgabe beim Öffnen: Subjekt, Verb (Stufe 2) und Objekt
+#   subjects t = Text, person = ich | du | er | wir | ihr | sie, note = optionaler Hinweis
+#            person: er steht für jede 3. Person Singular (er, sie, es).
+#            Singular-„sie“ (eine Frau) also mit person: er eintragen; person: sie ist Plural.
+#   verbs    intransitiv (Stufe 1), akkusativ und dativ (Stufe 2)
+#            Jedes Verb der Stufe 2 muss mit genau einem Objekt einen vollständigen Satz ergeben
+#            (also nicht „befehlen“: „Er befiehlt den Truppen.“ braucht noch eine Ergänzung).
+#            Regelmäßige Verben nur als Infinitiv. Automatisch richtig gebildet werden:
+#            -eln/-ern (ich lächle/lächele, ich füttere), Binde-e nach -t, -d, -chn und
+#            Konsonant + m/n (du arbeitest, du atmest, du begegnest), nur -t nach -s, -ß, -x, -z.
+#            Sonst alle Formen angeben: {inf: …, forms: [ich, du, er, wir, ihr, sie], note: …}
+#            (immer bei Vokalwechsel, z. B. helfen, halten, raten).
+#            objekt: belebt | ding – welche Objekte das Verb verlangt (ohne Angabe: alle).
+#   nouns    maskulin, feminin, neutrum, plural – Nomen ohne Artikel
+#            n-Deklination: {w: Löwe, n: Löwen}; Sonderfälle: akk, dat, note
+#            Dativ Plural bekommt automatisch -n (außer bei Plural auf -n und -s).
+#            typ: belebt (Person, Tier; Standard) | ding | [belebt, ding]
+
+name: Kater Mau
+
+skin:
+  machine: Satzautomat
+  display_font: "'Alfa Slab One', Georgia, serif"
+  display_weight: 400
+  font_url: https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap
+  bg: ["#f2b52c", "#1b1412"]
+  ink: ["#1d140f", "#f7ecd8"]
+  muted: ["#5a4128", "#c9b79c"]
+  card: ["#fff8e6", "#2a201c"]
+  line: ["#e2c98f", "#4a3a32"]
+  akk: ["#1f5fd1", "#86adff"]
+  dat: ["#7a2bbd", "#cfa2ff"]
+  cabinet: ["#e23a52", "#c4122f", "#8a0b20", "#ff8a9b"]   # Glanz, Mitte, Schatten, Kante
+  sign: "#ffe7b0"
+  bulb: "#ffd86b"
+  bezel: "#2b2220"
+  drum: "#fffaf0"
+  drum_ink: "#1d140f"
+  button: "#ffc83d"
+  button_shadow: "#b9851a"
+  button_ink: "#1d140f"
+  secondary: "#efe3cc"
+  knob: ["#ff8c9c", "#d0102c", "#7a0718"]
+
+start: {subject: Kater Mau, verb: helfen, object: Nachbarshund}
+
+subjects:
+  - {t: Kater Mau, person: er}
+  - {t: ich, person: ich}
+  - {t: du, person: du}
+  - {t: die Oma, person: er}
+  - {t: das Kind, person: er}
+  - {t: der Briefträger, person: er}
+  - {t: wir, person: wir}
+  - {t: Mia und ich, person: wir, note: "= wir"}
+  - {t: ihr, person: ihr}
+  - {t: du und Tom, person: ihr, note: "= ihr"}
+  - {t: die Kinder, person: sie}
+  - {t: die Nachbarn, person: sie}
+  - {t: Tom und Mia, person: sie, note: "= sie"}
+  - {t: Sie, person: sie, note: "Höflichkeitsform, Verb wie bei sie (Plural)"}
+
+verbs:
+  intransitiv:
+    - {inf: schlafen, forms: [schlafe, schläfst, schläft, schlafen, schlaft, schlafen], note: "a → ä, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: laufen, forms: [laufe, läufst, läuft, laufen, lauft, laufen], note: "au → äu, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: fahren, forms: [fahre, fährst, fährt, fahren, fahrt, fahren], note: "a → ä, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: lesen, forms: [lese, liest, liest, lesen, lest, lesen], note: "e → ie, Vokalwechsel nur bei du und er/sie/es; du liest (nur -t)"}
+    - lachen
+    - {inf: tanzen, note: "Stamm auf -z: du tanzt (nur -t)"}
+    - {inf: arbeiten, note: "Stamm auf -t: Binde-e (du arbeitest, ihr arbeitet)"}
+    - {inf: warten, note: "Stamm auf -t: Binde-e"}
+    - {inf: baden, note: "Stamm auf -d: Binde-e"}
+    - schwimmen
+    - singen
+    - träumen
+    - schnarchen
+    - {inf: niesen, note: "Stamm auf -s: du niest (nur -t)"}
+    - {inf: lächeln, note: "-eln: ich lächle (auch: lächele), wir lächeln"}
+    - {inf: radeln, note: "-eln: ich radle (auch: radele), wir radeln"}
+    - rennen
+    - schweigen
+  akkusativ:
+    - lieben
+    - {inf: sehen, forms: [sehe, siehst, sieht, sehen, seht, sehen], note: "e → ie, Vokalwechsel nur bei du und er/sie/es"}
+    - suchen
+    - {inf: finden, note: "Stamm auf -d: Binde-e (du findest)"}
+    - {inf: besuchen, objekt: belebt}
+    - kennen
+    - {inf: rufen, objekt: belebt}
+    - {inf: füttern, objekt: belebt, note: "-ern: ich füttere, wir füttern"}
+    - {inf: fragen, objekt: belebt}
+    - {inf: vermissen, note: "Stamm auf -ss: du vermisst (nur -t)"}
+    - {inf: tragen, forms: [trage, trägst, trägt, tragen, tragt, tragen], note: "a → ä, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: fangen, forms: [fange, fängst, fängt, fangen, fangt, fangen], note: "a → ä, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: kitzeln, objekt: belebt, note: "-eln: ich kitzle (auch: kitzele), wir kitzeln"}
+    - umarmen
+  dativ:
+    - {inf: helfen, objekt: belebt, forms: [helfe, hilfst, hilft, helfen, helft, helfen], note: "e → i, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: danken, objekt: belebt}
+    - {inf: folgen, objekt: belebt}
+    - {inf: antworten, objekt: belebt, note: "Stamm auf -t: Binde-e (du antwortest)"}
+    - vertrauen
+    - {inf: gehören, objekt: belebt}
+    - {inf: gratulieren, objekt: belebt}
+    - {inf: winken, objekt: belebt}
+    - {inf: widersprechen, objekt: belebt, forms: [widerspreche, widersprichst, widerspricht, widersprechen, widersprecht, widersprechen], note: "e → i, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: begegnen, note: "Stamm auf Konsonant + n: Binde-e (du begegnest)"}
+    - {inf: schmeicheln, objekt: belebt, note: "-eln: ich schmeichle (auch: schmeichele)"}
+    - {inf: applaudieren, objekt: belebt}
+
+nouns:
+  maskulin:
+    - Nachbarshund
+    - {w: Kühlschrank, typ: ding}
+    - Hausmeister
+    - Zauberer
+    - {w: Löwe, n: Löwen}
+    - {w: Bär, n: Bären}
+    - {w: Nachbar, n: Nachbarn}
+    - {w: Postbote, n: Postboten}
+    - {w: Elefant, n: Elefanten}
+    - {w: Pirat, n: Piraten}
+  feminin: [Lehrerin, Katze, Ente, Schnecke, Tante, Prinzessin]
+  neutrum: [Pferd, Krokodil, Eichhörnchen, Gespenst, Nilpferd, Baby]
+  plural:
+    - Hühner
+    - Mäuse
+    - Pinguine
+    - Zwillinge
+    - {w: Kekse, typ: ding}
+    - Großeltern

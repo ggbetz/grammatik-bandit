@@ -1,0 +1,124 @@
+# Grammatik-Bandit – Thema „Star Wars“
+# Aufbau der Datei: siehe kater-mau.yaml (dort auch objekt: und typ:).
+
+name: Star Wars
+
+skin:
+  machine: Hyperraum-Automat
+  scheme: dark            # immer dunkel, auch im hellen Modus
+  display_font: "Orbitron, 'Archivo', sans-serif"
+  display_weight: 800
+  font_url: https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800&display=swap
+  bg: "#05060b"
+  ground: "radial-gradient(1px 1px at 23px 37px,#fff 50%,#0000),radial-gradient(1px 1px at 141px 89px,#cfe3ff 50%,#0000),radial-gradient(1.5px 1.5px at 77px 151px,#fff 50%,#0000),radial-gradient(1px 1px at 183px 17px,#fff8 50%,#0000),radial-gradient(1px 1px at 112px 196px,#fff8 50%,#0000)"
+  ground_size: 210px 210px
+  ink: "#e8edf2"
+  muted: "#9aa6b2"
+  card: "#11151d"
+  line: "#2a3140"
+  akk: "#86adff"
+  dat: "#cfa2ff"
+  cabinet: ["#7a828d", "#4a5059", "#23272e", "#b8c0ca"]
+  sign: "#ffe81f"
+  bulb: "#4fc3ff"
+  bezel: "#0d1014"
+  drum: "#e9eef2"
+  drum_ink: "#0b0f14"
+  button: "#ffe81f"
+  button_shadow: "#a89500"
+  button_ink: "#0b0f14"
+  secondary: "#d5dbe1"
+  knob: ["#ff8a80", "#d32f2f", "#5a0a0a"]
+
+start: {subject: Darth Vader, verb: drohen, object: Sturmtruppen}
+
+subjects:
+  - {t: Darth Vader, person: er}
+  - {t: Han Solo, person: er}
+  - {t: Luke und Leia, person: sie, note: "= sie"}
+  - {t: der Imperator, person: er}
+  - {t: die Pilotin, person: er}
+  - {t: das Imperium, person: er}
+  - {t: der Kopfgeldjäger, person: er}
+  - {t: die Rebellen, person: sie}
+  - {t: die Klonkrieger, person: sie}
+  - {t: ich, person: ich}
+  - {t: du, person: du}
+  - {t: wir, person: wir}
+  - {t: ihr, person: ihr}
+  - {t: du und der Droide, person: ihr, note: "= ihr"}
+  - {t: Sie, person: sie, note: "Höflichkeitsform, Verb wie bei sie (Plural)"}
+
+verbs:
+  intransitiv:
+    - fliegen
+    - kämpfen
+    - meditieren
+    - trainieren
+    - {inf: landen, note: "Stamm auf -d: Binde-e (du landest)"}
+    - {inf: atmen, note: "Stamm auf -tm: Binde-e (du atmest, er atmet)"}
+    - fliehen
+    - schweben
+    - {inf: zittern, note: "-ern: ich zittere, wir zittern"}
+    - {inf: funkeln, note: "-eln: ich funkle, wir funkeln"}
+    - piepen
+    - brüllen
+    - {inf: schießen, note: "Stamm auf -ß: du schießt (nur -t)"}
+    - {inf: fallen, forms: [falle, fällst, fällt, fallen, fallt, fallen], note: "a → ä, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: sprechen, forms: [spreche, sprichst, spricht, sprechen, sprecht, sprechen], note: "e → i, Vokalwechsel nur bei du und er/sie/es"}
+    - {inf: verschwinden, note: "Stamm auf -d: Binde-e (du verschwindest)"}
+  akkusativ:
+    - besiegen
+    - {inf: retten, note: "Stamm auf -t: Binde-e (du rettest)"}
+    - jagen
+    - {inf: reparieren, objekt: ding}
+    - verfolgen
+    - {inf: verraten, forms: [verrate, verrätst, verrät, verraten, verratet, verraten], note: "a → ä bei du und er/sie/es, dann kein Binde-e: du verrätst, er verrät (aber: ihr verratet)"}
+    - entführen
+    - {inf: bauen, objekt: ding}
+    - zerstören
+    - {inf: steuern, objekt: ding, note: "-ern: ich steuere, wir steuern"}
+    - {inf: vergessen, forms: [vergesse, vergisst, vergisst, vergessen, vergesst, vergessen], note: "e → i bei du und er/sie/es; du vergisst (nur -t)"}
+    - {inf: unterschätzen, note: "Stamm auf -z: du unterschätzt (nur -t)"}
+    - {inf: beschützen, note: "Stamm auf -z: du beschützt (nur -t)"}
+    - {inf: überlisten, objekt: belebt, note: "Stamm auf -t: Binde-e (du überlistest)"}
+  dativ:
+    - {inf: dienen, objekt: belebt}
+    - {inf: gehorchen, objekt: belebt}
+    - drohen
+    - entkommen
+    - misstrauen
+    - {inf: trotzen, note: "Stamm auf -z: du trotzt (nur -t)"}
+    - {inf: schaden, note: "Stamm auf -d: Binde-e (du schadest)"}
+    - entfliehen
+    - {inf: unterliegen, objekt: belebt}
+    - {inf: ähneln, note: "-eln: ich ähnle (auch: ähnele), wir ähneln"}
+
+nouns:
+  maskulin:
+    - {w: Jedi, note: "Jedi bleibt unverändert, nur der Artikel zeigt den Kasus"}
+    - Wookiee
+    - {w: Droide, n: Droiden, typ: [belebt, ding]}
+    - {w: Rebell, n: Rebellen}
+    - {w: Pilot, n: Piloten}
+    - {w: Sternzerstörer, typ: ding}
+    - Schmuggler
+    - Admiral
+  feminin:
+    - {w: Raumstation, typ: ding}
+    - Prinzessin
+    - {w: Galaxis, typ: ding}
+    - Senatorin
+    - {w: Rebellenbasis, typ: ding}
+  neutrum:
+    - {w: Lichtschwert, typ: ding}
+    - {w: Raumschiff, typ: ding}
+    - {w: Hologramm, typ: ding}
+    - {w: Asteroidenfeld, typ: ding}
+  plural:
+    - {w: Droiden, typ: [belebt, ding]}
+    - Ewoks
+    - Sturmtruppen
+    - {w: Planeten, typ: ding}
+    - {w: Jäger, typ: ding}            # Raumjäger
+    - Jawas

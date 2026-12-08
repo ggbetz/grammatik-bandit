@@ -1,0 +1,6 @@
+# Liste der Themen. Neues Thema: YAML-Datei in diesen Ordner legen und hier eintragen.
+# id: nur Kleinbuchstaben, Ziffern und Bindestriche (erscheint als #id in der Adresse).
+default: kater-mau
+themes:
+  - {id: kater-mau, file: kater-mau.yaml}
+  - {id: star-wars, file: star-wars.yaml}
